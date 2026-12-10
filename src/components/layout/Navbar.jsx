@@ -66,11 +66,7 @@ export default function Navbar({ contact = DEFAULT_SITE_CONTENT.contact }) {
   const scrollToSection = (id) => {
     const target = document.getElementById(id);
     if (target) {
-      if (window.__turfplayLenis) {
-        window.__turfplayLenis.scrollTo(target, { offset: -84 });
-      } else {
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
+      target.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
@@ -96,12 +92,7 @@ export default function Navbar({ contact = DEFAULT_SITE_CONTENT.contact }) {
   const whatsappUrl = `https://wa.me/${(contact?.whatsapp || '910000000000').replace(/\D/g, '')}?text=${encodeURIComponent('Hi TFP Football Academy, I would like to enquire about programmes and booking a trial.')}`;
 
   return (
-    <motion.header
-      className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}
-      initial={{ y: -24, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <header className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}>
       <div className={`tp-container ${styles.inner}`}>
         {/* Brand Logo */}
         <Link href="/" className={styles.logo} aria-label="TFP Football Academy Home">
@@ -216,6 +207,6 @@ export default function Navbar({ contact = DEFAULT_SITE_CONTENT.contact }) {
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }

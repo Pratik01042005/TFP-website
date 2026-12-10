@@ -103,15 +103,23 @@
 
 .track {
   display: flex;
-  gap: 24px;
-  will-change: transform;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
   padding-right: 48px;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
 }
 
 .card {
   position: relative;
-  flex: 0 0 430px;
-  height: 310px;
+  flex: 0 0 380px;
+  height: 270px;
+  scroll-snap-align: start;
   border-radius: var(--radius-lg);
   overflow: hidden;
   border: 1px solid var(--border-glass);
@@ -119,8 +127,8 @@
   padding: 0;
   text-align: left;
   cursor: pointer;
-  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.52);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
 }
 
 .card:hover {

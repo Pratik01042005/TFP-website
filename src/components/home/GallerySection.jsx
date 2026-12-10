@@ -4,14 +4,10 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowLeft, ArrowRight, Expand, Play, Video, Image as ImageIcon, X, ZoomIn } from 'lucide-react';
 import { fadeUpVariant, viewportOnce } from '@/animations/motionVariants';
 import { DEFAULT_SITE_CONTENT } from '@/lib/defaultSiteData';
 import styles from './GallerySection.module.css';
-
-gsap.registerPlugin(ScrollTrigger);
 
 function getEmbedUrl(url) {
   if (!url) return null;
@@ -26,7 +22,6 @@ export default function GallerySection({
   items = DEFAULT_SITE_CONTENT.gallery,
   videos = DEFAULT_SITE_CONTENT.videos,
 }) {
-  const sectionRef = useRef(null);
   const trackRef = useRef(null);
   const [mediaTab, setMediaTab] = useState('photos');
   const [lightboxIdx, setLightboxIdx] = useState(null);
@@ -34,37 +29,9 @@ export default function GallerySection({
   const [zoomed, setZoomed] = useState(false);
   const [touchStartX, setTouchStartX] = useState(null);
 
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || !sectionRef.current || !trackRef.current || mediaTab !== 'photos') return;
-
-    const mm = gsap.matchMedia();
-    mm.add('(min-width: 1024px)', () => {
-      const track = trackRef.current;
-      const getDistance = () => Math.max(0, track.scrollWidth - window.innerWidth + 140);
-
-      const tween = gsap.to(track, {
-        x: () => -getDistance(),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 10%',
-          end: () => `+=${Math.max(600, getDistance() * 1.1)}`,
-          pin: true,
-          scrub: 0.8,
-          invalidateOnRefresh: true,
-        },
-      });
-
-      return () => tween.kill();
-    });
-
-    return () => mm.revert();
-  }, [items.length, mediaTab]);
-
   const scrollTrackBy = (dir) => {
     if (!trackRef.current) return;
-    trackRef.current.scrollBy({ left: dir * 360, behavior: 'smooth' });
+    trackRef.current.scrollBy({ left: dir * 400, behavior: 'smooth' });
   };
 
   const openLightbox = (idx) => {
@@ -104,7 +71,7 @@ export default function GallerySection({
   }, [lightboxIdx, activeVideo, closeLightbox, nextLightbox, prevLightbox]);
 
   return (
-    <section id="gallery" ref={sectionRef} className={styles.section}>
+    <section id="gallery" className={styles.section}>
       <div className="tp-container">
         <div className={styles.headerRow}>
           <motion.div
@@ -113,13 +80,8 @@ export default function GallerySection({
             whileInView="visible"
             viewport={viewportOnce}
           >
-            <span className="tp-eyebrow">Player Photos &amp; Videos</span>
-            <h2 className={styles.giantTitle}>
-              INSIDE <span className="tp-gradient-text">TFP ACADEMY</span>
-            </h2>
-            <p className={styles.subtitle}>
-              Training moments, matchday goals, and our players developing in action.
-            </p>
+            <span className="tp-eyebrow">Photos &amp; Videos</span>
+            <h2 className="tp-section-title">Inside TFP Academy</h2>
           </motion.div>
 
           <div className={styles.controls}>
@@ -132,7 +94,7 @@ export default function GallerySection({
                 className={`${styles.switchBtn} ${mediaTab === 'photos' ? styles.switchActive : ''}`}
               >
                 <ImageIcon size={15} />
-                <span>Player Photos</span>
+                <span>Photos ({items.length})</span>
               </button>
               <button
                 type="button"
@@ -147,7 +109,7 @@ export default function GallerySection({
             </div>
 
             <Link href="/gallery" className={styles.fullLink}>
-              Full Gallery
+              View All
             </Link>
 
             {mediaTab === 'photos' && (
@@ -156,7 +118,7 @@ export default function GallerySection({
                   type="button"
                   onClick={() => scrollTrackBy(-1)}
                   aria-label="Scroll gallery left"
-                  className={`${styles.navCircle} ${styles.mobileOnly}`}
+                  className={styles.navCircle}
                 >
                   <ArrowLeft size={16} />
                 </button>
@@ -164,7 +126,7 @@ export default function GallerySection({
                   type="button"
                   onClick={() => scrollTrackBy(1)}
                   aria-label="Scroll gallery right"
-                  className={`${styles.navCircle} ${styles.navCircleActive} ${styles.mobileOnly}`}
+                  className={`${styles.navCircle} ${styles.navCircleActive}`}
                 >
                   <ArrowRight size={16} />
                 </button>
@@ -174,7 +136,7 @@ export default function GallerySection({
         </div>
       </div>
 
-      {mediaTab === 'photos' && (
+      {mediaTab === 'photos' ? (
         <div className={styles.trackViewport}>
           <div ref={trackRef} className={styles.track}>
             {items.map((item, idx) => (
@@ -189,7 +151,7 @@ export default function GallerySection({
                   src={item.image}
                   alt={item.title}
                   fill
-                  sizes="(max-width: 768px) 84vw, 430px"
+                  sizes="(max-width: 768px) 84vw, 390px"
                   className={styles.image}
                 />
                 <div className={styles.cardOverlay}>
@@ -198,10 +160,7 @@ export default function GallerySection({
                     <span className={styles.category}>{item.category}</span>
                   </div>
                   <div className={styles.cardFooter}>
-                    <div>
-                      <span className={styles.cardTitle}>{item.title}</span>
-                      <p className={styles.cardCap}>{item.caption}</p>
-                    </div>
+                    <span className={styles.cardTitle}>{item.title}</span>
                     <span className={styles.expandIcon}>
                       <Expand size={15} />
                     </span>
@@ -211,49 +170,39 @@ export default function GallerySection({
             ))}
           </div>
         </div>
-      )}
-
-      {/* Training Videos Showcase Row (Always visible beneath photos or when Videos tab is active) */}
-      <div className="tp-container" style={{ marginTop: mediaTab === 'photos' ? '44px' : '0' }}>
-        {mediaTab === 'photos' && (
-          <div style={{ marginBottom: '20px' }}>
-            <span className="tp-eyebrow">Training &amp; Match Highlights</span>
-            <h3 style={{ fontSize: 'clamp(1.35rem, 2.4vw, 1.9rem)', fontWeight: 700 }}>
-              Watch Academy Training Videos
-            </h3>
+      ) : (
+        <div className="tp-container">
+          <div className={styles.videoGrid}>
+            {videos.map((vid) => (
+              <button
+                type="button"
+                key={vid.id || vid.title}
+                onClick={() => setActiveVideo(vid)}
+                className={`tp-glass tp-glass-hover ${styles.videoCard}`}
+              >
+                <div className={styles.videoThumbWrap}>
+                  <Image
+                    src={vid.thumbnail || '/assets/images/gallery-pitch-wide.jpg'}
+                    alt={vid.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className={styles.image}
+                  />
+                  <div className={styles.videoScrim} />
+                  <span className={styles.playCircle}>
+                    <Play size={20} fill="currentColor" />
+                  </span>
+                  {vid.duration && <span className={styles.durationBadge}>{vid.duration}</span>}
+                </div>
+                <div className={styles.videoMeta}>
+                  <span className={styles.videoCat}>{vid.category}</span>
+                  <h3>{vid.title}</h3>
+                </div>
+              </button>
+            ))}
           </div>
-        )}
-        <div className={styles.videoGrid}>
-          {videos.map((vid) => (
-            <button
-              type="button"
-              key={vid.id || vid.title}
-              onClick={() => setActiveVideo(vid)}
-              className={`tp-glass tp-glass-hover ${styles.videoCard}`}
-            >
-              <div className={styles.videoThumbWrap}>
-                <Image
-                  src={vid.thumbnail || '/assets/images/gallery-pitch-wide.jpg'}
-                  alt={vid.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className={styles.image}
-                />
-                <div className={styles.videoScrim} />
-                <span className={styles.playCircle}>
-                  <Play size={20} fill="currentColor" />
-                </span>
-                {vid.duration && <span className={styles.durationBadge}>{vid.duration}</span>}
-              </div>
-              <div className={styles.videoMeta}>
-                <span className={styles.videoCat}>{vid.category}</span>
-                <h3>{vid.title}</h3>
-                <p>{vid.description}</p>
-              </div>
-            </button>
-          ))}
         </div>
-      </div>
+      )}
 
       {/* Photo Lightbox */}
       <AnimatePresence>

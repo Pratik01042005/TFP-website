@@ -24,7 +24,7 @@ export default function FaqLocationSection({
   faqs = DEFAULT_SITE_CONTENT.faqs,
   contact = DEFAULT_SITE_CONTENT.contact,
 }) {
-  const [openId, setOpenId] = useState(faqs[0]?.id || 'faq-1');
+  const [openId, setOpenId] = useState(null);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -70,12 +70,8 @@ export default function FaqLocationSection({
           whileInView="visible"
           viewport={viewportOnce}
         >
-          <span className="tp-eyebrow">Parent FAQs</span>
-          <h2 className="tp-section-title">
-            Got Questions?
-            <br />
-            We&apos;re Here to Help
-          </h2>
+          <span className="tp-eyebrow">FAQ</span>
+          <h2 className="tp-section-title">Quick Answers</h2>
 
           <div className={styles.faqList} role="region" aria-label="Parent Frequently Asked Questions">
             {faqs.map((item) => {

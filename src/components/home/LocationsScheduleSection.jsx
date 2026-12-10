@@ -27,8 +27,8 @@ export default function LocationsScheduleSection({ locations = DEFAULT_SITE_CONT
             whileInView="visible"
             viewport={viewportOnce}
           >
-            <span className="tp-eyebrow">Training Locations &amp; Schedules</span>
-            <h2 className="tp-section-title">Where &amp; When We Train</h2>
+            <span className="tp-eyebrow">Locations &amp; Schedules</span>
+            <h2 className="tp-section-title">Where We Train</h2>
           </motion.div>
 
           {locations.length > 1 && (
@@ -100,7 +100,7 @@ export default function LocationsScheduleSection({ locations = DEFAULT_SITE_CONT
                   <div className={styles.mapPinPulse}>
                     <MapPin size={22} />
                   </div>
-                  <span className={styles.mapHint}>Add Google Maps Embed URL in Admin Portal</span>
+                  <span className={styles.mapHint}>Training Ground Map</span>
                 </div>
               )}
             </div>
@@ -111,7 +111,7 @@ export default function LocationsScheduleSection({ locations = DEFAULT_SITE_CONT
                 <ArrowRight size={16} />
               </a>
               <a href="#book-trial" className="tp-btn-secondary">
-                Book Trial at This Venue
+                Book Trial Here
               </a>
             </div>
           </div>

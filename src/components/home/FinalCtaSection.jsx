@@ -19,11 +19,7 @@ export default function FinalCtaSection({ contact = DEFAULT_SITE_CONTENT.contact
     const el = document.getElementById('book-trial');
     if (el) {
       e.preventDefault();
-      if (window.__turfplayLenis) {
-        window.__turfplayLenis.scrollTo(el, { offset: -96 });
-      } else {
-        el.scrollIntoView({ behavior: 'smooth' });
-      }
+      el.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
@@ -51,12 +47,12 @@ export default function FinalCtaSection({ contact = DEFAULT_SITE_CONTENT.contact
           </div>
 
           <div className={styles.copyCol}>
-            <span className="tp-eyebrow">JOIN TFP FOOTBALL ACADEMY</span>
+            <span className="tp-eyebrow">JOIN TFP</span>
             <h2 className={styles.title}>
-              Ready for Your Child&apos;s <span className="tp-gradient-text">First Session?</span>
+              Ready for Your <span className="tp-gradient-text">First Session?</span>
             </h2>
             <p className={styles.desc}>
-              Book a free academy trial session or message our coaching team on WhatsApp to find the ideal age-group squad.
+              Book a free trial or message our coaching team on WhatsApp.
             </p>
             <div className={styles.ctaRow}>
               <Link

@@ -125,7 +125,7 @@ export default function AboutBookingSection({
 
             <div className={styles.textBlock}>
               <p className={styles.copy}>{about.story}</p>
-              <p className={styles.philosophy}>{about.philosophy}</p>
+              {about.philosophy && <p className={styles.philosophy}>{about.philosophy}</p>}
             </div>
           </div>
 
@@ -147,7 +147,7 @@ export default function AboutBookingSection({
           id="book-trial"
           className={`tp-glass ${styles.widgetCard}`}
           variants={fadeUpVariant}
-          custom={0.12}
+          custom={0.08}
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
@@ -158,9 +158,9 @@ export default function AboutBookingSection({
               <ClipboardCheck size={20} />
             </div>
             <div>
-              <h3 className={styles.widgetTitle}>Book a Free Trial Session</h3>
+              <h3 className={styles.widgetTitle}>Book a Free Trial</h3>
               <p className={styles.widgetSub}>
-                Simple 30-second booking for parents — come try a session with our coaches.
+                30-second booking for parents.
               </p>
             </div>
           </div>

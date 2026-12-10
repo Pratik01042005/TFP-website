@@ -21,10 +21,10 @@ export default function CoachesSection({
           whileInView="visible"
           viewport={viewportOnce}
         >
-          <span className="tp-eyebrow">Leadership &amp; Coaching Staff</span>
-          <h2 className="tp-section-title">Meet the Owner &amp; Coaching Team</h2>
+          <span className="tp-eyebrow">Coaching Team</span>
+          <h2 className="tp-section-title">Owner &amp; Coaches</h2>
           <p className={styles.sub}>
-            Qualified, approachable coaches dedicated to helping every player build skill, confidence, and love for football.
+            Qualified coaches dedicated to every young player.
           </p>
         </motion.div>
 
@@ -45,7 +45,7 @@ export default function CoachesSection({
                 sizes="(max-width: 900px) 100vw, 340px"
                 className={styles.photo}
               />
-              <span className={styles.ownerBadge}>Academy Owner &amp; Head</span>
+              <span className={styles.ownerBadge}>Founder &amp; Head</span>
             </div>
 
             <div className={styles.ownerBody}>

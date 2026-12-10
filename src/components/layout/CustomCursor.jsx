@@ -19,7 +19,22 @@ export default function CustomCursor() {
     let mouseY = -100;
     let ringX = -100;
     let ringY = -100;
-    let rafId;
+    let rafId = null;
+
+    const tick = () => {
+      const dx = mouseX - ringX;
+      const dy = mouseY - ringY;
+      ringX += dx * 0.22;
+      ringY += dy * 0.22;
+      if (ringRef.current) {
+        ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+      }
+      if (Math.abs(dx) > 0.25 || Math.abs(dy) > 0.25) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    };
 
     const handleMove = (e) => {
       mouseX = e.clientX;
@@ -27,6 +42,9 @@ export default function CustomCursor() {
       setHidden(false);
       if (dotRef.current) {
         dotRef.current.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+      }
+      if (rafId === null) {
+        rafId = requestAnimationFrame(tick);
       }
     };
 
@@ -42,22 +60,12 @@ export default function CustomCursor() {
 
     const handleLeave = () => setHidden(true);
 
-    const tick = () => {
-      ringX += (mouseX - ringX) * 0.16;
-      ringY += (mouseY - ringY) * 0.16;
-      if (ringRef.current) {
-        ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
-      }
-      rafId = requestAnimationFrame(tick);
-    };
-
     window.addEventListener('mousemove', handleMove, { passive: true });
     window.addEventListener('mouseover', handleOver, { passive: true });
     document.addEventListener('mouseleave', handleLeave);
-    rafId = requestAnimationFrame(tick);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      if (rafId !== null) cancelAnimationFrame(rafId);
       window.removeEventListener('mousemove', handleMove);
       window.removeEventListener('mouseover', handleOver);
       document.removeEventListener('mouseleave', handleLeave);

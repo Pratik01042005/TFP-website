@@ -63,10 +63,10 @@ export default function WhyChooseUsSection({ stats = DEFAULT_SITE_CONTENT.stats 
           whileInView="visible"
           viewport={viewportOnce}
         >
-          <span className="tp-eyebrow">Achievements &amp; Milestones</span>
-          <h2 className="tp-section-title">Proud Moments On &amp; Off the Pitch</h2>
+          <span className="tp-eyebrow">Achievements</span>
+          <h2 className="tp-section-title">Proud Moments on the Pitch</h2>
           <p className={styles.copy}>
-            From local youth festival cups to confident individual progression, we celebrate effort, teamwork, and consistent player growth across every age group.
+            Celebrating teamwork, effort, and steady player development across every squad.
           </p>
 
           <div className={styles.visualWrap}>
@@ -90,10 +90,10 @@ export default function WhyChooseUsSection({ stats = DEFAULT_SITE_CONTENT.stats 
                 <motion.div
                   key={stat.id || stat.label}
                   className={`tp-glass tp-glass-hover ${styles.statCard}`}
-                  initial={{ opacity: 0, y: 22 }}
+                  initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={viewportOnce}
-                  transition={{ duration: 0.5, delay: idx * 0.08 }}
+                  transition={{ duration: 0.4, delay: idx * 0.05 }}
                 >
                   <span className={styles.statIcon}>
                     <Icon size={20} />
@@ -108,9 +108,6 @@ export default function WhyChooseUsSection({ stats = DEFAULT_SITE_CONTENT.stats 
               );
             })}
           </div>
-          <p className={styles.demoCaption}>
-            * Sample demonstration metrics shown above; configurable with live figures in Admin.
-          </p>
         </div>
       </div>
     </section>

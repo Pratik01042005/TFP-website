@@ -246,7 +246,7 @@ export default function AmenitiesSection({ amenities = DEFAULT_SITE_CONTENT.amen
               </span>
             </h2>
             <p className={styles.subCopy} data-anim-mask>
-              Stadium floodlights, clean changing suites, hydration, secure parking, 24/7 CCTV, and courtside refreshments.
+              Floodlights, changing suites, hydration, parent parking, and 24/7 CCTV.
             </p>
           </div>
 
@@ -319,7 +319,6 @@ export default function AmenitiesSection({ amenities = DEFAULT_SITE_CONTENT.amen
                     alt={item.title}
                     fill
                     sizes={isFeatured ? '(max-width: 960px) 100vw, 45vw' : '(max-width: 960px) 45vw, 14vw'}
-                    priority={idx === 0}
                     className={styles.cardImg}
                   />
                 </div>

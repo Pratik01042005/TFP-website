@@ -29,8 +29,8 @@ export default function ReviewsSection({ reviews = DEFAULT_SITE_CONTENT.reviews 
             whileInView="visible"
             viewport={viewportOnce}
           >
-            <span className="tp-eyebrow">Parent &amp; Player Feedback</span>
-            <h2 className="tp-section-title">Trusted by Football Families</h2>
+            <span className="tp-eyebrow">Reviews</span>
+            <h2 className="tp-section-title">Trusted by Families</h2>
           </motion.div>
 
           <div className={styles.rightControls}>
@@ -77,7 +77,6 @@ export default function ReviewsSection({ reviews = DEFAULT_SITE_CONTENT.reviews 
                     ))}
                   </div>
                 </div>
-                {rev.isDemo && <span className={styles.demoTag}>Sample</span>}
               </div>
 
               <p className={styles.quote}>&ldquo;{rev.text}&rdquo;</p>

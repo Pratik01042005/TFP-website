@@ -51,8 +51,8 @@
 
   /* Spacing & Layout */
   --container-max: 1320px;
-  --section-py: 88px;
-  --section-py-mobile: 56px;
+  --section-py: 72px;
+  --section-py-mobile: 48px;
 
   /* Radii */
   --radius-sm: 10px;
@@ -62,8 +62,8 @@
   --radius-pill: 999px;
 
   /* Blur */
-  --blur-glass: blur(18px);
-  --blur-nav: blur(22px);
+  --blur-glass: blur(10px);
+  --blur-nav: blur(12px);
 
   /* Timing & Easing */
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);

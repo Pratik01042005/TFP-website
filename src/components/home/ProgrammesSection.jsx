@@ -12,11 +12,7 @@ export default function ProgrammesSection({ programmes = DEFAULT_SITE_CONTENT.pr
     window.dispatchEvent(new CustomEvent('tfp:selectProgramme', { detail: { programmeId: id } }));
     const target = document.getElementById('book-trial');
     if (target) {
-      if (window.__turfplayLenis) {
-        window.__turfplayLenis.scrollTo(target, { offset: -96 });
-      } else {
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
+      target.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
@@ -30,10 +26,10 @@ export default function ProgrammesSection({ programmes = DEFAULT_SITE_CONTENT.pr
             whileInView="visible"
             viewport={viewportOnce}
           >
-            <span className="tp-eyebrow">Our Programmes &amp; Age Groups</span>
-            <h2 className="tp-section-title">Find the Right Pathway for Your Child</h2>
+            <span className="tp-eyebrow">Our Programmes</span>
+            <h2 className="tp-section-title">Pathways by Age &amp; Stage</h2>
             <p className={styles.headerSub}>
-              Structured weekly coaching tailored by age and stage—with free trial sessions so your child can experience TFP first-hand.
+              Structured weekly coaching with a free trial session.
             </p>
           </motion.div>
         </div>
@@ -51,7 +47,7 @@ export default function ProgrammesSection({ programmes = DEFAULT_SITE_CONTENT.pr
               variants={cardEntrance}
               className={`${styles.card} ${prog.popular ? styles.popularCard : 'tp-glass tp-glass-hover'}`}
             >
-              {prog.popular && <span className={styles.popularBadge}>Most Popular Age Group</span>}
+              {prog.popular && <span className={styles.popularBadge}>Popular</span>}
 
               <div className={styles.mediaWrap}>
                 <Image

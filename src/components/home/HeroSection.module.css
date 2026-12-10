@@ -18,9 +18,8 @@
 
 .bgImageWrap {
   position: absolute;
-  inset: -6% 0 0 0;
-  background-color: #020d0a;
-  will-change: transform;
+  inset: 0;
+  background: radial-gradient(ellipse at 65% 40%, #07291c 0%, #020d0a 72%);
 }
 
 .bgVideoIframe {
@@ -56,9 +55,8 @@
   width: 620px;
   height: 460px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(220, 255, 234, 0.14) 0%, rgba(0, 230, 118, 0.1) 42%, transparent 72%);
-  filter: blur(56px);
-  opacity: 0.65;
+  background: radial-gradient(circle, rgba(220, 255, 234, 0.12) 0%, rgba(0, 230, 118, 0.08) 42%, transparent 72%);
+  opacity: 0.75;
 }
 
 .leftStreak {

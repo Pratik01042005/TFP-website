@@ -20,7 +20,7 @@ async function loadSiteContent() {
   try {
     const res = await fetch(`${backendUrl}/api/content`, {
       cache: 'no-store',
-      signal: AbortSignal.timeout(1500),
+      signal: AbortSignal.timeout(500),
     });
     if (!res.ok) return DEFAULT_SITE_CONTENT;
     const json = await res.json();
