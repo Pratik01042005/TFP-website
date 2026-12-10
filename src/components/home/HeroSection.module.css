@@ -1,0 +1,242 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 112px;
+  padding-bottom: 84px;
+  overflow-x: clip;
+}
+
+.bgLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bgImageWrap {
+  position: absolute;
+  inset: -6% 0 0 0;
+  background-color: #020d0a;
+  will-change: transform;
+}
+
+.bgVideoIframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 177.78vh);
+  height: max(56.25vw, 100%);
+  transform: translate(-50%, -50%) scale(1.08);
+  border: 0;
+  pointer-events: none;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bgVideoIframe {
+    display: none;
+  }
+}
+
+.darkOverlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #020d0a 0%, rgba(2, 13, 10, 0.9) 36%, rgba(2, 13, 10, 0.42) 68%, rgba(2, 13, 10, 0.25) 100%),
+    linear-gradient(180deg, rgba(2, 13, 10, 0.65) 0%, transparent 25%, rgba(2, 13, 10, 0.96) 100%);
+}
+
+.floodlightBloom {
+  position: absolute;
+  top: -10%;
+  right: 8%;
+  width: 620px;
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(220, 255, 234, 0.14) 0%, rgba(0, 230, 118, 0.1) 42%, transparent 72%);
+  filter: blur(56px);
+  opacity: 0.65;
+}
+
+.leftStreak {
+  position: absolute;
+  top: 16%;
+  left: -140px;
+  width: 340px;
+  height: 520px;
+  border-radius: 50%;
+  border-right: 2px solid rgba(0, 230, 118, 0.2);
+  filter: blur(4px);
+  transform: rotate(-18deg);
+}
+
+.content {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 24px;
+}
+
+.leftCol {
+  max-width: 640px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(11, 44, 32, 0.78);
+  border: 1px solid rgba(0, 230, 118, 0.36);
+  backdrop-filter: blur(12px);
+  color: #d6f5e5;
+  font-size: 0.84rem;
+  font-weight: 500;
+  margin-bottom: 24px;
+  box-shadow: 0 0 24px rgba(0, 230, 118, 0.16);
+}
+
+.badgeIcon {
+  color: #00e676;
+}
+
+.heading {
+  font-size: clamp(2.65rem, 5.3vw, 4.55rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  margin-bottom: 22px;
+}
+
+.maskLine {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 4px;
+}
+
+.maskInner {
+  display: inline-block;
+}
+
+.turfHighlight {
+  background: linear-gradient(95deg, #00e676 0%, #39ff88 48%, #a3ff4a 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: turfShimmer 6s ease infinite;
+  filter: drop-shadow(0 0 26px rgba(0, 230, 118, 0.3));
+}
+
+@keyframes turfShimmer {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.subtext {
+  font-size: 1.08rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+  max-width: 480px;
+  margin-bottom: 32px;
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 36px;
+}
+
+.trustRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+
+.trustItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  color: #cfe0d7;
+  font-weight: 500;
+}
+
+.trustIcon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 230, 118, 0.14);
+  border: 1px solid rgba(0, 230, 118, 0.35);
+  color: #00e676;
+}
+
+.ballStage {
+  min-height: 440px;
+}
+
+.scrollCue {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  z-index: 3;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  animation: cueBounce 2.2s ease-in-out infinite;
+}
+
+@keyframes cueBounce {
+  0%, 100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, 6px);
+  }
+}
+
+@media (max-width: 960px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+
+  .ballStage {
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: auto;
+    padding-top: 108px;
+    padding-bottom: 64px;
+  }
+
+  .ballStage {
+    min-height: 200px;
+  }
+
+  .trustRow {
+    gap: 14px 18px;
+  }
+}

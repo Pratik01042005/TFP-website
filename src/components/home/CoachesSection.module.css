@@ -1,0 +1,207 @@
+.section {
+  padding-block: 72px;
+}
+
+.header {
+  margin-bottom: 32px;
+}
+
+.sub {
+  margin-top: 10px;
+  max-width: 600px;
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+}
+
+.ownerCard {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 28px;
+  padding: 24px;
+  margin-bottom: 26px;
+  border-color: rgba(0, 230, 118, 0.32);
+}
+
+.ownerPhotoWrap {
+  position: relative;
+  min-height: 290px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(125, 255, 190, 0.24);
+}
+
+.photo {
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ownerCard:hover .photo,
+.coachCard:hover .photo {
+  transform: scale(1.05);
+}
+
+.ownerBadge {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #00e676, #a3ff4a);
+  color: #02140d;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.ownerBody {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.ownerMeta h3 {
+  font-size: 1.55rem;
+  font-weight: 700;
+}
+
+.ownerRole {
+  font-size: 0.92rem;
+  color: #39ff88;
+  margin-top: 2px;
+}
+
+.expChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(0, 230, 118, 0.14);
+  border: 1px solid rgba(0, 230, 118, 0.3);
+  color: #d6f5e5;
+  font-size: 0.78rem;
+}
+
+.quote {
+  display: flex;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(3, 18, 13, 0.72);
+  border-left: 3px solid #00e676;
+  font-size: 0.94rem;
+  color: #edf9f2;
+  line-height: 1.6;
+}
+
+.quoteIcon {
+  color: #00e676;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ownerBio {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.credList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.credPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  background: rgba(13, 48, 36, 0.72);
+  border: 1px solid rgba(125, 255, 190, 0.22);
+  color: #d4efe1;
+}
+
+.credPill svg {
+  color: #00e676;
+}
+
+.coachGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.coachCard {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.coachPhotoWrap {
+  position: relative;
+  height: 210px;
+  overflow: hidden;
+}
+
+.coachOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgba(2, 13, 10, 0.86) 100%);
+}
+
+.licenseBadge {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(2, 13, 10, 0.8);
+  border: 1px solid rgba(0, 230, 118, 0.4);
+  color: #39ff88;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.coachBody {
+  padding: 18px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.coachBody h3 {
+  font-size: 1.12rem;
+}
+
+.coachRole {
+  font-size: 0.83rem;
+  color: #39ff88;
+  font-weight: 500;
+}
+
+.coachSpec {
+  font-size: 0.8rem;
+  color: #d6efe2;
+}
+
+.coachBio {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin-top: 4px;
+}
+
+@media (max-width: 960px) {
+  .ownerCard {
+    grid-template-columns: 1fr;
+  }
+
+  .coachGrid {
+    grid-template-columns: 1fr;
+  }
+}

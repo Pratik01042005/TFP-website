@@ -1,0 +1,38 @@
+{
+  "name": "turfplay-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TurfPlay — Premium Football Turf Booking Platform",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "dev:api": "node backend/server.js",
+    "dev:all": "concurrently \"npm run dev:api\" \"npm run dev\"",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "start:api": "node backend/server.js",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "framer-motion": "^12.4.7",
+    "gsap": "^3.12.7",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "lenis": "^1.1.20",
+    "lucide-react": "^0.475.0",
+    "mongoose": "^8.10.1",
+    "next": "^15.2.0",
+    "nodemailer": "^6.10.0",
+    "razorpay": "^2.9.6",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "eslint": "^9.20.0",
+    "eslint-config-next": "^15.2.0"
+  }
+}
